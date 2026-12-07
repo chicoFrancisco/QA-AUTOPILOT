@@ -1,0 +1,65 @@
+{
+  "ticket": "DEMO-001",
+  "ticket_keys": [],
+  "feature_name": "Demonstração do QA Evidence Runner",
+  "context": "Plano local de demonstração criado apenas para abrir o Runner e explorar o fluxo de execução, evidências e relatório. Não representa uma entrega real e não deve ser anexado ao Jira.",
+  "default_url": "https://example.com",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "A página inicial deve abrir com conteúdo visível.",
+      "pr_status": "implementado"
+    },
+    {
+      "id": "R2",
+      "text": "O QA deve conseguir registrar uma evidência no caso executado.",
+      "pr_status": "implementado"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CT-001",
+      "title": "Abrir a página de demonstração",
+      "priority": "Alta",
+      "type": "Funcional",
+      "objective": "Validar a abertura da página usada na demonstração do Runner.",
+      "covers": ["R1"],
+      "preconditions": "O Chrome controlado pelo Runner está disponível e há acesso à internet.",
+      "steps": [
+        {
+          "action": "Abrir o sistema no Chrome usando a URL pré-preenchida.",
+          "data": "https://example.com",
+          "expected": "A página de exemplo é carregada sem erro de navegação."
+        },
+        {
+          "action": "Confirmar que há um título e um texto explicativo na página.",
+          "data": "—",
+          "expected": "O conteúdo principal está visível para inspeção."
+        }
+      ],
+      "expected": "A página de demonstração fica disponível para a execução manual."
+    },
+    {
+      "id": "CT-002",
+      "title": "Registrar evidência de demonstração",
+      "priority": "Média",
+      "type": "Evidência",
+      "objective": "Validar o vínculo de uma captura ao passo executado.",
+      "covers": ["R2"],
+      "preconditions": "O caso CT-001 foi aberto no Chrome controlado pelo Runner.",
+      "steps": [
+        {
+          "action": "Capturar um print no botão de evidência do passo 1.",
+          "data": "—",
+          "expected": "A evidência aparece vinculada ao passo 1."
+        },
+        {
+          "action": "Marcar o caso como aprovado.",
+          "data": "Status PASS",
+          "expected": "O progresso e a matriz de rastreabilidade são atualizados."
+        }
+      ],
+      "expected": "O caso aprovado aparece com sua evidência no relatório."
+    }
+  ]
+}
